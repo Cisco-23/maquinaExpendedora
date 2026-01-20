@@ -1,9 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { App } from './app';
-import { MachineService } from './services/machine.service';
+import { VendingMachine } from './components/vending-machine/vending-machine.component';
 import { of } from 'rxjs';
-
-import { PRODUCTS_MOCK, Product } from './model/product.data';
 
 /*class MockVendingService {
   getProducts() {
@@ -20,7 +18,7 @@ describe('AppComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [App],
-      providers: [{ provide: MachineService }],
+      providers: [{ provide: VendingMachine }],
     }).compileComponents();
 
     fixture = TestBed.createComponent(App);
