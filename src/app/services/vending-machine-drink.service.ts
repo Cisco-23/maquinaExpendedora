@@ -10,7 +10,7 @@ import { Observable, of } from 'rxjs';
 export class VendingMachineDrinkService extends VendingMachineService {
   private productsDrinks: Product[] = PRODUCTS_DRINKS;
 
-  getProductsDrinks(): Observable<Product[]> {
+  override getProducts(): Observable<Product[]> {
     return of(this.productsDrinks);
   }
 }

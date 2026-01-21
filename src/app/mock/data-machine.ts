@@ -16,6 +16,6 @@ export const PRODUCTS_SNACKS: Product[] = [
 ];
 
 export const MACHINES: Machine[] = [
-  { balance: 0, change: 0 },
-  { balance: 0, change: 0 },
+  { name: 'Maquina de bebidas', balance: 0, change: 0 },
+  { name: 'Maquina de comidas', balance: 0, change: 0 },
 ];

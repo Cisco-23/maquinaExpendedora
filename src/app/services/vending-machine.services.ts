@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { Observable, of, throwError } from 'rxjs';
+import { Observable, of } from 'rxjs';
 import { CollectedProducts, Product } from '../model/product.model';
 import { Machine } from '../model/machine.model';
 import { COINS, MACHINES } from '../mock/data-machine';
@@ -12,15 +12,19 @@ export abstract class AbstractMachine {
   abstract selectProduct(machine: Machine, product: Product): void;
 
   abstract collectProducts(machine: Machine): void;
+
+  abstract getMachinesByIndex(i: number): Machine;
+
+  abstract getProducts(): Observable<Product[]>;
 }
 
 @Injectable({
   providedIn: 'root',
 })
 export class VendingMachineService implements AbstractMachine {
-  private machines: Machine[] = MACHINES;
+  private readonly machines: Machine[] = MACHINES;
   private productsUser: CollectedProducts[] = [];
-  private coins: number[] = COINS;
+  private readonly coins: number[] = COINS;
 
   addCoin(machine: Machine, coin: number) {
     if (!machine) {
@@ -87,7 +91,11 @@ export class VendingMachineService implements AbstractMachine {
     return of(this.productsUser.filter((p) => p.machine === machine));
   }
 
-  getMachines(): Observable<Machine[]> {
-    return of(this.machines);
+  getMachinesByIndex(i: number): Machine {
+    return this.machines[i];
+  }
+
+  getProducts(): Observable<Product[]> {
+    return of([]);
   }
 }

@@ -12,9 +12,9 @@
   <p-button (click)="returnChange(machine)" label="Devolver" severity="success" />
 </div>
 
-<p-table [value]="product" [tableStyle]="{ 'min-width': '5rem' }">
+<p-table [value]="products()" [tableStyle]="{ 'min-width': '5rem' }">
   <ng-template pTemplate="header">
-    <h2>Maquina de bebidas</h2>
+    <h2>{{ machine.name }}</h2>
     <tr>
       <th>Producto</th>
       <th>Precio</th>

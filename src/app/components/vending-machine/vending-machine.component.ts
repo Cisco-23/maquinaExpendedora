@@ -5,7 +5,7 @@ import { Button, ButtonModule } from 'primeng/button';
 import { CommonModule } from '@angular/common';
 import { TableModule } from 'primeng/table';
 import { CardModule } from 'primeng/card';
-import { VendingMachineDrinkService } from '../../services/vending-machine-drink.service';
+import { VendingMachineService } from '../../services/vending-machine.services';
 
 @Component({
   selector: 'app-vending-machine',
@@ -14,21 +14,29 @@ import { VendingMachineDrinkService } from '../../services/vending-machine-drink
   templateUrl: './vending-machine.component.html',
 })
 export class VendingMachine implements OnInit {
-  protected readonly machineService = inject(VendingMachineDrinkService);
+  protected readonly machineService = inject(VendingMachineService);
 
   @Input() machine!: Machine;
-  @Input() product!: Product[];
+  @Input() service!: VendingMachineService;
 
   coins = signal<number[]>([]);
   productsUsers = signal<CollectedProducts[]>([]);
+  products = signal<Product[]>([]);
 
   ngOnInit(): void {
     this.loadCoins();
+    this.loadProducts();
   }
 
   loadCoins() {
     this.machineService.getCoins().subscribe((c) => {
       this.coins.set(c);
+    });
+  }
+
+  loadProducts() {
+    this.service.getProducts().subscribe((product) => {
+      this.products.set(product);
     });
   }
 
