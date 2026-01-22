@@ -10,23 +10,17 @@ import { VendingMachine } from '../model/machine.model';
 export class VendingMachineService {
   private readonly coins: number[] = COINS;
 
-  private machine!: VendingMachine;
-
-  setMachine(machine: VendingMachine) {
-    this.machine = machine;
+  addCoin(machine: VendingMachine, coin: number) {
+    machine.balance += coin;
   }
 
-  addCoin(coin: number) {
-    this.machine.balance += coin;
+  returnChange(machine: VendingMachine) {
+    machine.change = machine.balance;
+    machine.balance = 0;
   }
 
-  returnChange() {
-    this.machine.change = this.machine.balance;
-    this.machine.balance = 0;
-  }
-
-  selectProduct(product: Product) {
-    if (this.machine.balance < product.price) {
+  selectProduct(machine: VendingMachine, product: Product) {
+    if (machine.balance < product.price) {
       throw new Error('No tienes saldo suficiente para este producto');
     }
 
@@ -35,39 +29,38 @@ export class VendingMachineService {
     }
 
     product.stock--;
-    this.machine.balance -= product.price;
-
-    const findProduct = this.machine.collectedProducts.find((p) => p.name === product.name);
+    machine.balance -= product.price;
+    const findProduct = machine.collectedProducts.find((p) => p.name === product.name);
 
     if (findProduct) {
       findProduct.amount++;
     } else {
-      this.machine.collectedProducts.push({ amount: 1, name: product.name });
+      machine.collectedProducts.push({ amount: 1, name: product.name });
     }
   }
 
-  collectProducts() {
-    this.machine.collectedProducts = [];
-    this.returnChange();
+  collectProducts(machine: VendingMachine) {
+    machine.collectedProducts = [];
+    this.returnChange(machine);
   }
 
-  getBalance() {
-    return this.machine.balance;
+  getBalance(machine: VendingMachine) {
+    return machine.balance;
   }
 
-  getChange() {
-    return this.machine.change;
+  getChange(machine: VendingMachine) {
+    return machine.change;
   }
 
   getCoins(): Observable<number[]> {
     return of(this.coins);
   }
 
-  getProducts(): Product[] {
-    return this.machine.products;
+  getProducts(machine: VendingMachine): Product[] {
+    return machine.products;
   }
 
-  getCollectedProducts() {
-    return this.machine.collectedProducts;
+  getCollectedProducts(machine: VendingMachine) {
+    return machine.collectedProducts;
   }
 }

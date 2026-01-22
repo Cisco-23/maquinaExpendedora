@@ -22,7 +22,6 @@ export class VendingMachineComponent implements OnInit {
   products = signal<Product[]>([]);
 
   ngOnInit(): void {
-    this.service.setMachine(this.machine);
     this.loadCoins();
     this.loadProducts();
   }
@@ -34,34 +33,34 @@ export class VendingMachineComponent implements OnInit {
   }
 
   loadProducts() {
-    this.products.set(this.service.getProducts());
+    this.products.set(this.service.getProducts(this.machine));
   }
 
   productsUsers() {
-    return this.service.getCollectedProducts();
+    return this.service.getCollectedProducts(this.machine);
   }
 
   addCoin(coin: number) {
-    this.service.addCoin(coin);
+    this.service.addCoin(this.machine, coin);
   }
 
   selectProduct(product: Product) {
-    this.service.selectProduct(product);
+    this.service.selectProduct(this.machine, product);
   }
 
   returnChange() {
-    this.service.returnChange();
+    this.service.returnChange(this.machine);
   }
 
   collectProduct() {
-    this.service.collectProducts();
+    this.service.collectProducts(this.machine);
   }
 
   getBalance() {
-    return this.service.getBalance();
+    return this.service.getBalance(this.machine);
   }
 
   getChange() {
-    return this.service.getChange();
+    return this.service.getChange(this.machine);
   }
 }
