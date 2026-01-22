@@ -1,11 +1,11 @@
 import { Component, inject, Input, OnInit, signal } from '@angular/core';
-import { CollectedProducts, Product } from '../../model/product.model';
-import { Machine } from '../../model/machine.model';
+import { Product } from '../../model/product.model';
 import { Button, ButtonModule } from 'primeng/button';
 import { CommonModule } from '@angular/common';
 import { TableModule } from 'primeng/table';
 import { CardModule } from 'primeng/card';
 import { VendingMachineService } from '../../services/vending-machine.services';
+import { VendingMachine } from '../../model/machine.model';
 
 @Component({
   selector: 'app-vending-machine',
@@ -13,51 +13,55 @@ import { VendingMachineService } from '../../services/vending-machine.services';
   imports: [CommonModule, Button, TableModule, ButtonModule, CardModule],
   templateUrl: './vending-machine.component.html',
 })
-export class VendingMachine implements OnInit {
-  protected readonly machineService = inject(VendingMachineService);
+export class VendingMachineComponent implements OnInit {
+  @Input() machine!: VendingMachine;
 
-  @Input() machine!: Machine;
+  private readonly service = inject(VendingMachineService);
 
   coins = signal<number[]>([]);
-  productsUsers = signal<CollectedProducts[]>([]);
   products = signal<Product[]>([]);
 
   ngOnInit(): void {
+    this.service.setMachine(this.machine);
     this.loadCoins();
     this.loadProducts();
   }
 
   loadCoins() {
-    this.machineService.getCoins().subscribe((c) => {
+    this.service.getCoins().subscribe((c) => {
       this.coins.set(c);
     });
   }
 
   loadProducts() {
-    this.products.set(this.machine.products!);
+    this.products.set(this.service.getProducts());
   }
 
-  loadCollectProducts(machine: Machine) {
-    this.machineService.getProductsUser(machine).subscribe((product) => {
-      this.productsUsers.set(product);
-    });
+  productsUsers() {
+    return this.service.getCollectedProducts();
   }
 
-  addCoin(machine: Machine, coin: number) {
-    this.machineService.addCoin(machine, coin);
+  addCoin(coin: number) {
+    this.service.addCoin(coin);
   }
 
-  selectProduct(machine: Machine, product: Product) {
-    this.machineService.selectProduct(machine, product);
-    this.loadCollectProducts(machine);
+  selectProduct(product: Product) {
+    this.service.selectProduct(product);
   }
 
-  returnChange(machine: Machine) {
-    this.machineService.returnChange(machine);
+  returnChange() {
+    this.service.returnChange();
   }
 
-  collectProduct(machine: Machine) {
-    this.machineService.collectProducts(machine);
-    this.loadCollectProducts(machine);
+  collectProduct() {
+    this.service.collectProducts();
+  }
+
+  getBalance() {
+    return this.service.getBalance();
+  }
+
+  getChange() {
+    return this.service.getChange();
   }
 }

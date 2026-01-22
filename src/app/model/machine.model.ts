@@ -1,8 +1,9 @@
-import { Product } from './product.model';
+import { CollectedProducts, Product } from './product.model';
 
-export interface Machine {
+export interface VendingMachine {
   name: string;
   balance: number;
   change: number;
-  products?: Product[];
+  products: Product[];
+  collectedProducts: CollectedProducts[];
 }

@@ -1,19 +1,16 @@
 import { Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { VendingMachineDrinkService } from './services/vending-machine-drink.service';
-import { VendingMachine } from './components/vending-machine/vending-machine.component';
-import { VendingMachineSnackService } from './services/vending-machine-snack.service';
+import { VendingMachineComponent } from './components/vending-machine/vending-machine.component';
+import { VendingMachineDrink } from './model/vending-machine-drink';
+import { VendingMachineSnack } from './model/vending-machine-snack';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [CommonModule, VendingMachine],
+  imports: [CommonModule, VendingMachineComponent],
   templateUrl: './app.html',
 })
 export class App {
-  protected readonly machineDrinkService = inject(VendingMachineDrinkService);
-  protected readonly machineSnackService = inject(VendingMachineSnackService);
-
-  protected machineDrink = this.machineDrinkService.getMachineDrink();
-  protected machineSnack = this.machineSnackService.getMachineSnack();
+  protected readonly machineDrink = new VendingMachineDrink();
+  protected readonly machineSnack = new VendingMachineSnack();
 }

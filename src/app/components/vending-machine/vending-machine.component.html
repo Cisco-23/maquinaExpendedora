@@ -1,15 +1,15 @@
 <h1>Introduzca monedas</h1>
 <div class="coins-panel">
   @for (coin of coins(); track coin) {
-    <p-button (click)="addCoin(machine, coin)" [rounded]="true" severity="info">
+    <p-button (click)="addCoin(coin)" [rounded]="true" severity="info">
       {{ coin | currency: 'EUR' }}
     </p-button>
   }
 </div>
 
 <div class="balance-section">
-  <h2>Saldo: {{ machineService.getBalance(machine) | currency: 'EUR' }}</h2>
-  <p-button (click)="returnChange(machine)" label="Devolver" severity="success" />
+  <h2>Saldo: {{ getBalance() | currency: 'EUR' }}</h2>
+  <p-button (click)="returnChange()" label="Devolver" severity="success" />
 </div>
 
 <p-table [value]="products()" [tableStyle]="{ 'min-width': '5rem' }">
@@ -33,7 +33,7 @@
           icon="pi pi-shopping-cart"
           severity="success"
           [disabled]="product.stock === 0"
-          (click)="selectProduct(machine, product)"
+          (click)="selectProduct(product)"
         >
         </p-button>
       </td>
@@ -42,9 +42,9 @@
 </p-table>
 
 <div class="result-section">
-  <h2>Cambio: {{ machineService.getChange(machine) | currency: 'EUR' }}</h2>
-  @if (machineService.getChange(machine) > 0) {
-    <p-button (click)="returnChange(machine)" label="Recoger" severity="success" />
+  <h2>Cambio: {{ getChange() | currency: 'EUR' }}</h2>
+  @if (getChange() > 0) {
+    <p-button (click)="returnChange()" label="Recoger" severity="success" />
   }
 </div>
 
@@ -64,6 +64,6 @@
         </tr>
       </ng-template>
     </p-table>
-    <p-button (click)="collectProduct(machine)" label="Recoger" severity="success" />
+    <p-button (click)="collectProduct()" label="Recoger" severity="success" />
   </div>
 }

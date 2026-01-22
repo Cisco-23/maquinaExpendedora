@@ -1,5 +1,3 @@
-import { Machine } from './machine.model';
-
 export interface Product {
   name: string;
   price: number;
@@ -7,7 +5,6 @@ export interface Product {
 }
 
 export interface CollectedProducts {
-  machine: Machine;
   name: string;
   amount: number;
 }
