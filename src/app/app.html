@@ -1,14 +1,10 @@
 <div class="container">
   <div class="grid">
     <div class="col-6">
-      <app-vending-machine
-        [service]="machineDrink"
-        [machine]="machineDrink.getMachinesByIndex(0)"
-      ></app-vending-machine>
+      <app-vending-machine [machine]="machineDrink"></app-vending-machine>
     </div>
     <div class="col-6">
-      <app-vending-machine [service]="machineSnack" [machine]="machineDrink.getMachinesByIndex(1)">
-      </app-vending-machine>
+      <app-vending-machine [machine]="machineSnack"> </app-vending-machine>
     </div>
   </div>
 </div>

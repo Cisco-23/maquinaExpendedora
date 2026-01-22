@@ -17,7 +17,6 @@ export class VendingMachine implements OnInit {
   protected readonly machineService = inject(VendingMachineService);
 
   @Input() machine!: Machine;
-  @Input() service!: VendingMachineService;
 
   coins = signal<number[]>([]);
   productsUsers = signal<CollectedProducts[]>([]);
@@ -35,9 +34,7 @@ export class VendingMachine implements OnInit {
   }
 
   loadProducts() {
-    this.service.getProducts().subscribe((product) => {
-      this.products.set(product);
-    });
+    this.products.set(this.machine.products!);
   }
 
   loadCollectProducts(machine: Machine) {

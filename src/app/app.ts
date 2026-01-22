@@ -11,6 +11,9 @@ import { VendingMachineSnackService } from './services/vending-machine-snack.ser
   templateUrl: './app.html',
 })
 export class App {
-  protected readonly machineDrink = inject(VendingMachineDrinkService);
-  protected readonly machineSnack = inject(VendingMachineSnackService);
+  protected readonly machineDrinkService = inject(VendingMachineDrinkService);
+  protected readonly machineSnackService = inject(VendingMachineSnackService);
+
+  protected machineDrink = this.machineDrinkService.getMachineDrink();
+  protected machineSnack = this.machineSnackService.getMachineSnack();
 }

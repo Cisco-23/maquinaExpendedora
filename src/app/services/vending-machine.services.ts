@@ -16,6 +16,8 @@ export abstract class AbstractMachine {
   abstract getMachinesByIndex(i: number): Machine;
 
   abstract getProducts(): Observable<Product[]>;
+
+  abstract setProducts(i: number, product: Product[]): void;
 }
 
 @Injectable({
@@ -97,5 +99,10 @@ export class VendingMachineService implements AbstractMachine {
 
   getProducts(): Observable<Product[]> {
     return of([]);
+  }
+
+  setProducts(i: number, product: Product[]) {
+    const machine = this.getMachinesByIndex(i);
+    machine.products = product;
   }
 }
